@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三维学习游戏</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf4ef;color:#193a35;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(1.35rem,4vw,2rem);margin:.25em 0}button{font:inherit;color:white;background:#226953;border:0;border-radius:12px;padding:.65em 1em;cursor:pointer;white-space:nowrap}button:disabled{opacity:.55}p{margin:.6em 0;min-height:1.45em}#scene{position:relative;height:clamp(290px,58vh,620px);overflow:hidden;border-radius:18px;background:#dcece0}canvas{display:block;touch-action:none;width:100%;height:100%}#start{position:absolute;inset:auto auto 12px 12px}progress{width:100%;accent-color:#226953}#feedback{font-weight:600}
+</style>
+<script src="three-loader.js" defer></script>
+<script src="scene-data.js" defer></script>
+<script src="spatial-runtime.js" defer></script>
+</head>
+<body>
+<main>
+<header><h1 id="title">三维学习游戏</h1><button id="restart" disabled>重玩</button></header>
+<p id="instruction">正在加载场景…</p>
+<div id="scene"><button id="start" disabled>开始</button></div>
+<progress id="progress" value="0" max="1" aria-label="游戏进度"></progress>
+<p id="feedback" role="status"></p>
+</main>
+</body>
+</html>

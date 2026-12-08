@@ -1,0 +1,212 @@
+[
+  {
+    "path": "static/library/garden/index.html",
+    "bytes": 2437,
+    "sha256": "1e0964ae3c45ba1e98efe17315fd865ea597ba4a7fd37ef2bfe382cf8971bb78"
+  },
+  {
+    "path": "static/library/garden/style.css",
+    "bytes": 10896,
+    "sha256": "7f2388e4b8c8a216497cefdcb05e56f34c0507ae26d494cc6af9d20d03bed899"
+  },
+  {
+    "path": "static/library/garden/garden3d.js",
+    "bytes": 29490,
+    "sha256": "d45d58bc7388da99a8f24e8d46422f09fff21af8eed1f378c633d01e8bdef536"
+  },
+  {
+    "path": "static/library/garden/models/gardener.glb",
+    "bytes": 767112,
+    "sha256": "badbc5cf871ba6913965624ad9f5893f4a532cb28b25b5a27c2052a85d5ffe59"
+  },
+  {
+    "path": "static/library/garden/models/planter.glb",
+    "bytes": 275276,
+    "sha256": "c3ab3e7ddb7bf5488799395bb2843388d9299aa047d79ba074959b2cce7d00cf"
+  },
+  {
+    "path": "static/library/garden/models/tree.glb",
+    "bytes": 97784,
+    "sha256": "74e96ac7543ae88a7a1275c633c6ffa63ed076b7db07c84640d23880220f46cf"
+  },
+  {
+    "path": "static/library/garden/vendor/BufferGeometryUtils.js",
+    "bytes": 31781,
+    "sha256": "53d8fe1d2bf5a58549ea45077c14996bc8675f2c2fa9e2cdc6547ccb66be953c"
+  },
+  {
+    "path": "static/library/garden/vendor/GLTFLoader.js",
+    "bytes": 110279,
+    "sha256": "3886ccf0d932a3ff465534ccfab8dcfb51e667f9453b5c6a72a784c038143b85"
+  },
+  {
+    "path": "static/library/garden/vendor/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  {
+    "path": "static/library/garden/vendor/three.module.js",
+    "bytes": 1314681,
+    "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  {
+    "path": "static/library/handwashing/index.html",
+    "bytes": 5353,
+    "sha256": "72a379a96f3021232b4556da89f5a671bd5ae7bb01b64b53bf3663fbb3d6cd81"
+  },
+  {
+    "path": "static/library/handwashing/wash-game.js",
+    "bytes": 9081,
+    "sha256": "cb4edfc057b6962d8e0d817fe422863a79c398851e4c3803936eafcfb512bb0c"
+  },
+  {
+    "path": "static/library/handwashing/hand-asset.js",
+    "bytes": 5285,
+    "sha256": "9add5240f1a83b92b51e3db539650144387771b7dbcb28e0c53c8e2396f6aba9"
+  },
+  {
+    "path": "static/library/handwashing/spatial-kit.js",
+    "bytes": 4450,
+    "sha256": "52c2a539f874ef31b253b69b83521e728b9f81e5c92ff76a626d90e25263fce6"
+  },
+  {
+    "path": "static/library/handwashing/vendor/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  {
+    "path": "static/library/handwashing/vendor/three.module.js",
+    "bytes": 1314681,
+    "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  {
+    "path": "static/library/crossing/红绿灯过马路.html",
+    "bytes": 21031,
+    "sha256": "f395ca6f77bf2dd2750fa1bca8ce10043fbeeafc01bed636bc134a8cfacb559a"
+  },
+  {
+    "path": "static/library/platformer/平台跳跃.html",
+    "bytes": 21396,
+    "sha256": "b464a0c28a50cc24d462281bd4473da1ed43206427886868688e1c53643cd5bc"
+  },
+  {
+    "path": "static/library/fruit/draft.html",
+    "bytes": 1335356,
+    "sha256": "c7c1b81659fba37c916d0f2d70e3a0025790f3b5975e7d39327257b5a590f7cb"
+  },
+  {
+    "path": "static/library/washing/draft.html",
+    "bytes": 1337154,
+    "sha256": "488bdb5e26b283b7b0faec5b75e44f76ccd29a92310fd42d01b3c5811f54eb7a"
+  },
+  {
+    "path": "static/library/puppy/game.html",
+    "bytes": 1462,
+    "sha256": "c29a57c6585eb7ff114c4b95ec90e7cae3c76ee305792b428514a99022f41319"
+  },
+  {
+    "path": "static/library/puppy/scene-data.js",
+    "bytes": 5520,
+    "sha256": "21597cd45b241640eecd1910c84ec22115feaceffcfbb603dad6a7fd3899d8cf"
+  },
+  {
+    "path": "static/library/puppy/spatial-runtime.js",
+    "bytes": 12422,
+    "sha256": "11c51ac5e973655eb8818641f29a247c70848dba7e5b88ccb956f1de20ca3e3c"
+  },
+  {
+    "path": "static/library/puppy/three-loader.js",
+    "bytes": 1463346,
+    "sha256": "7afaf41f8eaf0baea96f9c9d8b1654a1ee4b845066f4ca37745ef0358f013291"
+  },
+  {
+    "path": "static/library/puppy/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  {
+    "path": "static/library/puppy/blender-puppy-zpv_9unb/model.glb",
+    "bytes": 311908,
+    "sha256": "60087dc503ba01914e48b1bbc91cef17a103b0f0a1b16b511cef169faa947b7e"
+  },
+  {
+    "path": "static/library/puppy/blender-storage_box-56eqz_tf/model.glb",
+    "bytes": 10576,
+    "sha256": "5edda38ba18f24be26ca7838654e7a18376721338109d03a27e29176ab69af09"
+  },
+  {
+    "path": "static/library/puppy/blender-table-ih9hw1y0/model.glb",
+    "bytes": 8992,
+    "sha256": "c82ef99e5f242fa89b7eed04b8dfa066066303c75d1965118a5e17e38e6e8d86"
+  },
+  {
+    "path": "static/library/puppy/blender-towel-zo0ryu6k/model.glb",
+    "bytes": 3824,
+    "sha256": "e6d844b72808ad80888278e299bb81ff46e4e6dea7430f12aef7b6331e295f44"
+  },
+  {
+    "path": "static/library/brushes/game.html",
+    "bytes": 1462,
+    "sha256": "c29a57c6585eb7ff114c4b95ec90e7cae3c76ee305792b428514a99022f41319"
+  },
+  {
+    "path": "static/library/brushes/scene-data.js",
+    "bytes": 4525,
+    "sha256": "d613003a2a65312b9ee62f0d6c1984e28e6500790e9421bc9160619f96077d33"
+  },
+  {
+    "path": "static/library/brushes/spatial-runtime.js",
+    "bytes": 12422,
+    "sha256": "11c51ac5e973655eb8818641f29a247c70848dba7e5b88ccb956f1de20ca3e3c"
+  },
+  {
+    "path": "static/library/brushes/three-loader.js",
+    "bytes": 1463346,
+    "sha256": "7afaf41f8eaf0baea96f9c9d8b1654a1ee4b845066f4ca37745ef0358f013291"
+  },
+  {
+    "path": "static/library/brushes/THREE-LICENSE.txt",
+    "bytes": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  {
+    "path": "static/library/brushes/blender-long_brush-iy51q7hp/model.glb",
+    "bytes": 39500,
+    "sha256": "a50441e674b36bae8c0f851b2e5cd5184134074f4103f866b3edb0c1461f0e17"
+  },
+  {
+    "path": "static/library/brushes/blender-long_stand-yz4mp3_2/model.glb",
+    "bytes": 7144,
+    "sha256": "0992bb386ce78d8e901cbba43b9769a7040e02f7043b501827bb1b6e01730152"
+  },
+  {
+    "path": "static/library/brushes/blender-rug-w4gcv32m/model.glb",
+    "bytes": 2088,
+    "sha256": "7b0170e5c0f3e0ec59d4c96530d86ee0e9179dbe55d6f86a6fb09d7d29145744"
+  },
+  {
+    "path": "static/library/brushes/blender-short_brush-oym8wig9/model.glb",
+    "bytes": 39496,
+    "sha256": "65b1492e176ee6b77d0cd8dca3d7a2f12bb06217bbc915eca78a05c2f3d9ab0f"
+  },
+  {
+    "path": "static/library/brushes/blender-short_stand-9p3i48kp/model.glb",
+    "bytes": 7168,
+    "sha256": "a72ef7099774826d96b7035f96e8a9f7bea08ce2a2eb57624fafd294b1e6d90b"
+  },
+  {
+    "path": "static/library/brushes/blender-table-gwxlvx69/model.glb",
+    "bytes": 8920,
+    "sha256": "842f0a5c5ad0feaadadff8644b07257ad322583a89d7d9145ccbe1dd94cabb35"
+  },
+  {
+    "path": "static/library/picnic/draft.html",
+    "bytes": 1323962,
+    "sha256": "d95889177fd3f814627d15309f63dcc6eccb6cdfa4687d89745eb32b1127a88e"
+  },
+  {
+    "path": "static/library/ordering/draft.html",
+    "bytes": 25527,
+    "sha256": "9bd8568f57a1bfe6c9050230e0f6fa00a49aba7622bbfabe45ee9208fa3ca8d3"
+  }
+]

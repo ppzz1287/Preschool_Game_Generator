@@ -1,0 +1,8 @@
+{
+  "filename": "textbook.sqlite",
+  "bytes": 23777280,
+  "sha256": "3d5811e60354ae359a56e80c0653d738ea486172e6b32d4b6c3ecf7f2d64427c",
+  "ocr_pages": 2832,
+  "distribution": "bundled_in_git",
+  "pdf_required_for_retrieval": false
+}

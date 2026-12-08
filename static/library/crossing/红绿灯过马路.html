@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>小熊送书过马路</title><style>:root{font-family:"Microsoft YaHei",sans-serif;color:#233e4c;background:#edf5f6}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:24px 28px}header{position:relative}h1{font-size:30px;margin:7px 0}header p{margin:8px 0 20px;font-size:17px}.eyebrow{font-size:13px;color:#476e77;letter-spacing:2px}.hud{display:flex;gap:12px;align-items:center;justify-content:space-between;background:white;border-radius:18px 18px 0 0;padding:15px 22px;font-weight:bold;min-height:56px}.stage{position:relative;overflow:hidden;border-radius:0 0 20px 20px;box-shadow:0 14px 35px #26495718;background:#dceff4}canvas{width:100%;display:block;outline:none}canvas:focus-visible{outline:4px solid #008b9a;outline-offset:-4px}#scene-labels{position:absolute;inset:0;pointer-events:none}.scene-label{position:absolute;transform:translate(-50%,-50%);font-size:clamp(11px,1.4vw,17px);font-weight:bold;background:#ffffffec;padding:5px 11px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 6px #2343}.signal-label{background:#18343b;color:#fff}#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#eef8f5e8;padding:30px;text-align:center}#overlay[hidden]{display:none}#overlay h2{font-size:32px;margin:10px}#overlay p{font-size:19px;max-width:620px;line-height:1.8}button{background:#176b76;border:0;color:white;padding:14px 30px;font-size:20px;border-radius:14px;cursor:pointer}.keys{background:#213f4c;color:#fff;padding:14px 18px;border-radius:12px;text-align:center;line-height:1.7;font-size:17px}#message{min-height:52px;font-size:19px;line-height:1.7;margin:16px 4px}details{background:#fff;border-radius:12px;padding:15px 20px;color:#4a626d;font-size:15px;line-height:1.7}summary{cursor:pointer;font-weight:bold}@media(max-width:650px){main{padding:14px 10px}h1{font-size:23px}.hud{padding:10px;font-size:12px;gap:5px}.keys{font-size:13px}#message{font-size:16px}#overlay h2{font-size:23px}#overlay p{font-size:14px}}
+</style>
+<main><header><span class="eyebrow">键盘冒险 · 安全过街</span><h1>小熊送书过马路</h1><p>小熊要把一本图画书送到图书馆，路上要经过两个路口，中间在安全岛休息观察。</p></header>
+<div class="hud"><span id="progress">准备出发</span><span id="status">按 Enter 开始</span><span id="bonus"></span></div>
+<div class="stage"><canvas id="game" width="960" height="580" tabindex="0" aria-label="游戏场景，操作方法见下方"></canvas><div id="scene-labels" aria-hidden="true"></div><div id="overlay"><h2 id="overlay-title">准备好出发了吗？</h2><p id="overlay-text">← → 观察左右　↑ 向前走（松开停）　Enter 开始　R 重新开始</p><button id="start">按 Enter 开始</button></div></div>
+<p class="keys">← → 观察左右　↑ 向前走（松开停）　Enter 开始　R 重新开始</p><p id="message" role="status" aria-live="polite">方向键和空格可以控制角色，先和大人一起试一试。</p>
+<details><summary>给陪伴的大人</summary><p>成人坐在孩子旁边，用语言提示先停、再看左看右、确认车停稳；游戏后可在真实路口牵手示范，并说明现实过马路必须由成人牵手。</p><p>练习用方向键左右观察、向前走，在红灯时停在路沿等待，绿灯时先左右看并确认车辆停稳再前进；只记录游戏中的按键操作，不代表现实过街能力。</p><p>本作品检查的是游戏中的操作与反馈；通关不能证明孩子掌握了现实技能。交通场景中，儿童现实过街仍需成人牵手陪同。</p></details></main>
+<script type="application/json" id="game-design">{"family": "traffic", "title": "小熊送书过马路", "story": "小熊要把一本图画书送到图书馆，路上要经过两个路口，中间在安全岛休息观察。", "protagonist": "小熊", "destination": "图书馆", "learning_scope": "练习用方向键左右观察、向前走，在红灯时停在路沿等待，绿灯时先左右看并确认车辆停稳再前进；只记录游戏中的按键操作，不代表现实过街能力。", "adult_support": "成人坐在孩子旁边，用语言提示先停、再看左看右、确认车停稳；游戏后可在真实路口牵手示范，并说明现实过马路必须由成人牵手。", "choices_and_consequences": ["红灯时停在路沿等待，绿灯后先左右观察并确认车辆停稳再向前走。", "在路沿过早按向前走会被温和拦回，提示先观察和等待。", "到达安全岛后停下再左右观察，确认后再走向第二个路口。"], "unsupported_reason": "", "levels": [], "traffic_green_seconds": 10, "traffic_red_seconds": 5, "traffic_stop_delay_seconds": 1.2}</script><script>/* Trusted local capabilities, not a lesson or game template. No task scoring. */
+(() => {
+ 'use strict';
+ const keys=new Set(),pressed=new Set();
+ const pointer={x:0,y:0,nx:0,ny:0,down:false,moved:false,dx:0,dy:0};
+ let attached=null,activeLoop=null;
+ function clear(){keys.clear();pressed.clear();pointer.down=false;pointer.moved=false;pointer.dx=pointer.dy=0}
+ document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','w','a','s','d','e'].includes(e.key))e.preventDefault();const k=e.key.toLowerCase();if(!keys.has(k))pressed.add(k);keys.add(k)});
+ document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+ window.addEventListener('blur',clear);document.addEventListener('visibilitychange',clear);
+ document.addEventListener('click',e=>{if(e.target instanceof Element&&e.target.closest('#restart,#restart2,#again,[data-action="restart"]'))clear()},true);
+ function point(e){if(!attached)return;const r=attached.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;const x=nx*attached.width,y=ny*attached.height;pointer.dx+=x-pointer.x;pointer.dy+=y-pointer.y;pointer.moved=pointer.moved||Math.hypot(x-pointer.x,y-pointer.y)>1;pointer.x=x;pointer.y=y;pointer.nx=nx;pointer.ny=ny}
+ function attach(canvas){if(attached===canvas)return input;if(attached)throw Error('PlayKit supports one interactive canvas');attached=canvas;canvas.style.touchAction='none';canvas.tabIndex=0;canvas.addEventListener('pointerdown',e=>{point(e);pointer.dx=pointer.dy=0;pointer.moved=false;pointer.down=true;canvas.focus();canvas.setPointerCapture(e.pointerId);e.preventDefault()});canvas.addEventListener('pointermove',e=>{point(e);e.preventDefault()});for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>{pointer.down=false;pointer.moved=false});return input}
+ const input=Object.freeze({down:k=>keys.has(k.toLowerCase()),pressed:k=>pressed.has(k.toLowerCase()),pointer,clear});
+ function bindButton(button,key){const end=()=>{keys.delete(key.toLowerCase());button.classList.remove('held')};button.addEventListener('pointerdown',e=>{button.setPointerCapture(e.pointerId);keys.add(key.toLowerCase());pressed.add(key.toLowerCase());button.classList.add('held');e.preventDefault()});for(const name of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(name,end)}
+ function loop(update,draw){if(activeLoop)activeLoop();let id=0,last=performance.now(),alive=true;const frame=now=>{if(!alive)return;const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;update(dt,now/1000);draw();pressed.clear();pointer.moved=false;pointer.dx=pointer.dy=0;id=requestAnimationFrame(frame)};id=requestAnimationFrame(frame);activeLoop=()=>{alive=false;cancelAnimationFrame(id);clear()};return activeLoop}
+ function actor(x=60,y=200,w=28,h=42){return {x,y,w,h,vx:0,vy:0,ground:false,coyote:0,buffer:0}}
+ function overlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+ function step(a,control,platforms,dt,options={}){const speed=options.speed??180,jump=options.jump??460,g=options.gravity??1100;dt=Math.min(.04,dt);a.coyote=a.ground?.12:Math.max(0,a.coyote-dt);a.buffer=control.jump?.14:Math.max(0,a.buffer-dt);a.vx=(control.axis||0)*speed;if(a.buffer>0&&(a.ground||a.coyote>0)){a.vy=-jump;a.ground=false;a.coyote=0;a.buffer=0}const old=a.y+a.h;a.x+=a.vx*dt;if(options.width)a.x=Math.max(0,Math.min(options.width-a.w,a.x));a.vy+=g*dt;a.y+=a.vy*dt;a.ground=false;let hit=null;if(a.vy>=0)for(const p of platforms){if(p.disabled)continue;if(old<=p.y+2&&a.y+a.h>=p.y&&a.x+a.w>p.x+1&&a.x<p.x+p.w-1&&(!hit||p.y<hit.y))hit=p}if(hit){a.y=hit.y-a.h;a.vy=0;a.ground=true}return hit}
+ function roundRect(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+ Object.defineProperty(window,'PlayKit',{value:Object.freeze({version:'capabilities-v1',attach,input,bindButton,loop,actor,step,overlap,roundRect}),writable:false,configurable:false});
+})();
+</script><script>/* Authored mechanics. Generated design is data, never executable code. */
+(() => {
+ 'use strict';
+ const d=JSON.parse(document.querySelector('#game-design').textContent),canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
+ const $=id=>document.getElementById(id),K=PlayKit.attach(canvas),W=960,H=580;
+ let started=false,complete=false,between=false,level=0,player,stars=[],checkpoint=0,falls=0,jumps=0,landings=0,clock=0,stage=0,crossing=false,observed={left:false,right:false},observedCycle=-1;
+ let crossings=0,blocked={red:0,moving:0,observation:0},trafficWait=0,movedDuringRed=false,bonusTotal=0;
+ const events=[];
+ const record=(type,data={})=>{events.push({type,time:+clock.toFixed(3),...data});if(events.length>200)events.shift()};
+ const message=t=>{$('message').textContent=t};
+ function rect(x,y,w,h,color,r=0){PlayKit.roundRect(ctx,x,y,w,h,r,color)}
+ function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()}
+ function label(text,x,y,kind=''){const el=document.createElement('span');el.className='scene-label '+kind;el.textContent=text;el.style.left=(x/W*100)+'%';el.style.top=(y/H*100)+'%';$('scene-labels').append(el)}
+ function overlay(title,text,button){$('overlay').hidden=false;$('overlay-title').textContent=title;$('overlay-text').textContent=text;$('start').textContent=button}
+ function hideOverlay(){$('overlay').hidden=true;canvas.focus()}
+ function platforms(){return d.levels[level].platforms}
+ function setupPlatform(){
+  const p=platforms()[0];player=PlayKit.actor(p.x+28,p.y-40,30,40);checkpoint=0;
+  stars=platforms().slice(1).map((p,i)=>({x:p.x+p.w/2,y:p.y-100,w:24,h:24,collected:false,id:i}));
+  $('scene-labels').replaceChildren();const last=platforms().at(-1);
+  label(d.destination,last.x+last.w-45,last.y-91);label('高处星星 · 可选',stars[0].x+12,stars[0].y-28);
+  message('先试试左右移动，再按空格跳过缺口。星星在高处，可以挑战，也可以直接前进。');
+ }
+ function signal(){const cycle=d.traffic_red_seconds+d.traffic_green_seconds,t=trafficWait%cycle,green=t>=d.traffic_red_seconds;return {green,stopped:green&&t>=d.traffic_red_seconds+d.traffic_stop_delay_seconds,cycle:Math.floor(trafficWait/cycle),remaining:green?cycle-t:d.traffic_red_seconds-t}}
+ function curb(){return stage===0?490:270}
+ function target(){return stage===0?290:48}
+ function setupTraffic(){player={x:465,y:520,w:30,h:38};stage=0;clock=0;trafficWait=0;crossing=false;observed={left:false,right:false};observedCycle=-1;drawTrafficLabels();message('走到路沿先停一停。红灯等候，绿灯还要左右观察，确认车停稳再出发。')}
+ function drawTrafficLabels(){
+  $('scene-labels').replaceChildren();label(d.destination,482,27);label('安全岛 · 再观察',690,285);label('人行横道',660,438);label('出发',380,542);
+  label('← 看左边　→ 看右边',740,stage===0?540:320);
+ }
+ function reset(){started=true;complete=false;between=false;level=0;falls=0;jumps=0;landings=0;crossings=0;bonusTotal=0;clock=0;blocked={red:0,moving:0,observation:0};events.length=0;movedDuringRed=false;K.clear();if(d.family==='platformer')setupPlatform();else setupTraffic();hideOverlay();record('start')}
+ function enter(){if(!started||complete)reset();else if(between){level++;between=false;setupPlatform();hideOverlay();record('next_level',{level})}}
+ $('start').addEventListener('click',enter);
+ function finish(){complete=true;K.clear();record('complete');overlay('到达啦！',d.family==='platformer'?`两关都通过了！你找到了 ${bonusTotal} 颗可选星星。再玩一次，可以试试不同路线。`:'你在两个路口都停下来观察，并走到了目的地。现实过街要请大人牵着手。','按 Enter 再玩一次');message('按 R 或 Enter 可以重新挑战。')}
+ function updatePlatform(dt){
+  const axis=(K.down('ArrowRight')||K.down('d')?1:0)-(K.down('ArrowLeft')||K.down('a')?1:0),jump=K.pressed(' ')||K.pressed('w')||K.pressed('ArrowUp'),wasGround=player.ground;
+  if(jump&&(player.ground||player.coyote>0)){jumps++;record('jump',{level,x:player.x})}
+  const hit=PlayKit.step(player,{axis,jump},platforms(),dt,{speed:210,jump:460,gravity:1100,width:W});
+  if(hit){checkpoint=platforms().indexOf(hit);if(!wasGround){landings++;record('land',{level,platform:checkpoint})}}
+  if(player.y>H+30){falls++;const p=platforms()[checkpoint];player=PlayKit.actor(p.x+25,p.y-40,30,40);record('fall_recovery',{level,checkpoint});message('掉下去也没关系，回到刚才的平台再试一次。走到边缘前按空格跳。')}
+  for(const s of stars)if(!s.collected&&PlayKit.overlap(player,s)){s.collected=true;bonusTotal++;record('bonus',{level,id:s.id});message('找到高处的星星啦！可以继续探索，也可以去出口。')}
+  const end=platforms().at(-1);
+  if(player.ground&&player.x>end.x+end.w-80&&Math.abs(player.y+player.h-end.y)<3){
+   if(level===d.levels.length-1)finish();else {between=true;record('level_complete',{level});overlay('第一段冒险完成！','下一段的平台位置变了。观察缺口，再决定何时起跳。','按 Enter 进入下一关')}
+  }
+  $('progress').textContent=`第 ${level+1} / ${d.levels.length} 关 · ${d.levels[level].name}`;$('status').textContent='← → 移动 · 空格跳跃';$('bonus').textContent=`★ ${bonusTotal} 颗`;
+ }
+ function block(kind,text){if(!events.length||events.at(-1).type!=='blocked_'+kind){blocked[kind]++;record('blocked_'+kind)}message(text)}
+ function updateTraffic(dt){
+  trafficWait+=dt;const s=signal();
+  if(!crossing&&(!s.green||observedCycle!==s.cycle)){observed={left:false,right:false};observedCycle=s.cycle}
+  const up=K.down('ArrowUp')||K.down('w'),atCurb=player.y<=curb()+.01;
+  if(!crossing&&atCurb&&!up){for(const [key,side] of [['ArrowLeft','left'],['ArrowRight','right'],['a','left'],['d','right']])if(K.pressed(key)){
+    if(s.green&&s.stopped){observed[side]=true;record('observe',{side,stage,stopped:true});message((side==='left'?'左边':'右边')+'的车停稳了。'+(observed.left&&observed.right?'两边都看过了，可以沿斑马线向前走。':'再看看另一边。'))}
+    else {record('observe_unsafe',{side,stage});message(s.green?'车还在减速，先等它停稳，再左右观察。':'现在是红灯，留在路沿等待。')}
+   }}
+  if(up){
+   if(crossing){player.y-=72*dt;if(!s.green)movedDuringRed=true}
+   else if(!atCurb)player.y=Math.max(curb(),player.y-110*dt);
+   else if(!s.green)block('red','红灯，先在路沿等一等。');
+   else if(!s.stopped)block('moving','虽然绿灯亮了，车还没停稳，先等一等。');
+   else if(!observed.left||!observed.right)block('observation','先松开 ↑，用 ← 和 → 分别看看两边，确认车停稳。');
+   else {crossing=true;record('enter_crossing',{stage,green:true,stopped:true,observed:{...observed}});player.y-=72*dt;message('沿斑马线稳稳向前走，走到安全的地方。')}
+  }
+  if(crossing&&player.y<=target()){
+   player.y=target();crossing=false;crossings++;record('safe_arrival',{stage});
+   if(stage===0){stage=1;trafficWait=0;observed={left:false,right:false};observedCycle=-1;drawTrafficLabels();message('到安全岛了！下一个路口要重新等灯、观察，刚才看过的不算这一次。')}
+   else finish();
+  }
+  const now=signal();$('progress').textContent=`路口 ${stage+1} / 2 · 已通过 ${crossings}`;$('status').textContent=crossing?'正在通行 · 继续走到安全处':now.green?(now.stopped?'绿灯 · 车已停稳':'绿灯 · 车在减速'):'红灯 · 在路沿等候';$('bonus').textContent=`左 ${observed.left?'✓':'○'}　右 ${observed.right?'✓':'○'}`;
+ }
+ function avatar(x,y){
+  // Rounded backpack, ears and face; no external assets or text in canvas.
+  rect(x-5,y+15,12,22,'#d97753',5);circle(x+6,y+5,7,'#ba8156');circle(x+24,y+5,7,'#ba8156');rect(x,y,30,27,'#d8a774',10);circle(x+9,y+12,2,'#233e4c');circle(x+21,y+12,2,'#233e4c');rect(x+10,y+18,10,5,'#f9dfbe',3);rect(x+3,y+25,24,11,'#267b8a',4);rect(x+3,y+35,9,6,'#294656',2);rect(x+19,y+35,9,6,'#294656',2);
+ }
+ function star(x,y){ctx.fillStyle='#f3b832';ctx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?6:13;const px=x+Math.cos(a)*r,py=y+Math.sin(a)*r;i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fill()}
+ function drawPlatform(){
+  rect(0,0,W,H,'#dbf0f2');circle(820,85,45,'#fff0b7');
+  for(const [x,y] of [[120,110],[410,75],[690,145]]){circle(x,y,24,'#f6fcfc');circle(x+25,y-8,32,'#f6fcfc');circle(x+55,y,22,'#f6fcfc')}
+  ctx.fillStyle='#b6dcd4';ctx.beginPath();ctx.moveTo(0,410);ctx.lineTo(130,260);ctx.lineTo(340,440);ctx.lineTo(540,230);ctx.lineTo(830,450);ctx.lineTo(960,320);ctx.lineTo(960,580);ctx.lineTo(0,580);ctx.fill();
+  rect(0,535,W,45,'#a9dce4');for(let x=0;x<W;x+=55)rect(x,545,35,4,'#d7f1f5',2);
+  for(const p of platforms()){rect(p.x,p.y,p.w,Math.max(40,530-p.y),'#c79e76',7);rect(p.x,p.y,p.w,15,'#5eaa83',6);for(let x=p.x+15;x<p.x+p.w;x+=38)rect(x,p.y+33,12,5,'#b78b65',2)}
+  const end=platforms().at(-1);rect(end.x+end.w-54,end.y-65,5,65,'#406778');ctx.fillStyle='#ef9177';ctx.beginPath();ctx.moveTo(end.x+end.w-49,end.y-65);ctx.lineTo(end.x+end.w-12,end.y-51);ctx.lineTo(end.x+end.w-49,end.y-38);ctx.fill();
+  for(const s of stars)if(!s.collected)star(s.x+12,s.y+12);
+  avatar(player.x,player.y);
+ }
+ function drawTraffic(){
+  rect(0,0,W,H,'#dce9df');rect(375,2,215,58,'#548e9e',8);rect(455,29,45,31,'#f5d8a0',3);
+  for(const [roadY,index] of [[90,1],[350,0]]){
+   rect(0,roadY,W,140,'#627985');for(let x=0;x<W;x+=65)rect(x,roadY+68,35,4,'#ccd8da');
+   for(let y=roadY+8;y<roadY+140;y+=23)rect(436,y,90,13,'#f5f5e9');
+   const active=index===stage,s=active?signal():{green:false,stopped:false};const hold=active&&(s.stopped||crossing);
+   for(let lane=0;lane<2;lane++){
+    const y=roadY+20+lane*70,offset=active&&s.green&&!s.stopped?Math.max(0,d.traffic_stop_delay_seconds-(trafficWait%(d.traffic_red_seconds+d.traffic_green_seconds)-d.traffic_red_seconds))*38:0;
+    let x=hold?(lane===0?330:570):(lane===0?((clock*95)%1050)-90:960-((clock*85)%1050));
+    if(active&&s.green&&!s.stopped)x=lane===0?330-offset:570+offset;
+    rect(x,y,73,33,lane?'#e2ad5c':'#79b6c7',8);rect(x+13,y+5,29,12,'#d9eff3',3);circle(x+15,y+33,6,'#294956');circle(x+58,y+33,6,'#294956');
+   }
+   rect(548,roadY+91,38,49,'#264552',7);circle(567,roadY+105,8,s.green?'#48616a':'#f17968');circle(567,roadY+126,8,s.green?'#79d799':'#48616a');
+  }
+  rect(410,242,140,88,'#b9d4aa',18);rect(402,502,160,69,'#c9dfb8',15);
+  if(!crossing&&started&&!complete){const s=signal();rect(432,curb()+39,98,5,s.green&&s.stopped&&observed.left&&observed.right?'#358b74':'#d58759',2)}
+  avatar(player.x,player.y);
+  if(observed.left)rect(player.x-31,player.y+12,18,5,'#338b75',3);if(observed.right)rect(player.x+43,player.y+12,18,5,'#338b75',3);
+ }
+ // Inspection returns detached copies. Tests cannot set position, signal, score or time.
+ Object.defineProperty(window,'GameReadOnly',{value:Object.freeze({snapshot:()=>JSON.parse(JSON.stringify({family:d.family,started,complete,between,level,player:player?{...player,onGround:player.ground}:null,stars,falls,jumps,landings,bonusTotal,stage,crossing,crossings,signal:d.family==='traffic'?signal():null,observed,blocked,movedDuringRed,events,world:d.family==='platformer'?{platforms:platforms(),moveSpeed:210,jumpSpeed:460,gravity:1100}:null}))}),writable:false,configurable:false});
+ if(d.family==='platformer')setupPlatform();else setupTraffic();
+ PlayKit.loop(dt=>{if(K.pressed('r')){reset();return}if(K.pressed('Enter')){enter();return}if(!started||complete||between)return;clock+=dt;if(d.family==='platformer')updatePlatform(dt);else updateTraffic(dt)},()=>{ctx.clearRect(0,0,W,H);if(d.family==='platformer')drawPlatform();else drawTraffic()});
+})();
+</script></html>

@@ -1,0 +1,1 @@
+"""Teacher trial game generator."""

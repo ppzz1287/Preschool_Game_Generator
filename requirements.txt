@@ -1,0 +1,7 @@
+# Versions read from the running generator's Python environment.
+pydantic==2.13.5
+langgraph==1.2.11
+langchain==1.4.2
+langchain-deepseek==1.1.0
+Pillow==13.0.0
+kiwisolver==1.5.1

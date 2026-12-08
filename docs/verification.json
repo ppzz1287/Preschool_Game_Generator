@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "Latest teacher generator runtime only",
+  "git_files": 150,
+  "git_bytes": 45068789,
+  "knowledge_records": 589,
+  "excluded_reference_records": 161,
+  "python_imports": "PASS",
+  "http_routes": "PASS",
+  "browser_navigation": "PASS",
+  "subprocess_entry": "PASS",
+  "javascript_syntax": "PASS",
+  "model_calls": 0,
+  "limitations": [
+    "Not tested on another computer",
+    "No real model generation performed",
+    "Reduced retrieval corpus; optional vector model not supplied"
+  ],
+  "fresh_python_venv": "PASS",
+  "pip_check": "PASS",
+  "setup_script": "PASS (existing Chromium; download skipped)",
+  "environment_doctor": "PASS with optional vector warning",
+  "textbook_installer": "PASS: install, idempotency, overwrite protection, replacement",
+  "textbook_ocr_pages": 2832,
+  "bundled_textbook_database": true,
+  "git_payload_isolated_search": [
+    {
+      "query": "交通规则",
+      "age": "4-5",
+      "results": 3
+    },
+    {
+      "query": "洗手",
+      "age": null,
+      "results": 3
+    },
+    {
+      "query": "粗细",
+      "age": "4-5",
+      "results": 3
+    }
+  ],
+  "classics_count": 10,
+  "own_creations_initial_count": 0,
+  "classics_metadata_matches_original": true,
+  "classics_resource_hashes": "PASS",
+  "classics_browser_load": "PASS (all ten, external assets blocked)"
+}

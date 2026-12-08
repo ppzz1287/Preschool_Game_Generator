@@ -1,0 +1,7 @@
+{
+  "name": "shijie-teacher-generator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Teacher generator collaboration baseline, 2026-12-07",
+  "devDependencies": { "playwright": "1.62.1" }
+}

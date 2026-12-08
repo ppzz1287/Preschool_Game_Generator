@@ -1,0 +1,280 @@
+[
+  {
+    "id": "O1",
+    "family": "sorting",
+    "rule": "观察当前画面三个同款邮包，把它们从左到右按矮到高放好。可以先放任意一件；放错应退回且不增加进度。三个都放对才完成。",
+    "assets": {
+      "parcel": {
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha8_bbox": [
+          309,
+          70,
+          1190,
+          951
+        ],
+        "full_aspect": 1.5
+      }
+    },
+    "output": {
+      "layout_css": "item_a {left:174.74133px;top:134.37867px;width:32.768px;height:21.845333px;}\nitem_b {left:38.936px;top:126.77067px;width:45.056px;height:30.037333px;}\nitem_c {left:103.13067px;top:119.16267px;width:57.344px;height:38.229333px;}\ntarget_slot1 {left:26.666667px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_slot2 {left:104px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_slot3 {left:181.33333px;top:40px;width:53.333333px;height:58.666667px;}",
+      "mechanics": {
+        "allowed_pairs": [
+          [
+            "a",
+            "slot1"
+          ],
+          [
+            "b",
+            "slot2"
+          ],
+          [
+            "c",
+            "slot3"
+          ]
+        ],
+        "target_capacity": 1,
+        "single_use": true,
+        "reject_changes_count": false,
+        "completion": {
+          "mode": "all_targets",
+          "count": 3
+        },
+        "completion_feedback_when": "condition"
+      }
+    },
+    "provenance": "Frozen previous development first output, not a learned model or original LayoutGPT retrieval set"
+  },
+  {
+    "id": "O2",
+    "family": "sorting",
+    "rule": "只比较当前画面中角色整幅可见图形的高度，不按真实动物身高。小兔最矮、小熊居中、松鼠最高；从左到右按高到矮放好。可以先放任意一位；放错退回且不计进度，三位都放对才完成。",
+    "assets": {
+      "rabbit": {
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha8_bbox": [
+          171,
+          0,
+          840,
+          1507
+        ],
+        "full_aspect": 0.6666666666666666
+      },
+      "bear": {
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha8_bbox": [
+          95,
+          224,
+          913,
+          1379
+        ],
+        "full_aspect": 0.6666666666666666
+      },
+      "squirrel": {
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha8_bbox": [
+          156,
+          136,
+          926,
+          1442
+        ],
+        "full_aspect": 0.6666666666666666
+      }
+    },
+    "output": {
+      "layout_css": "item_rabbit {left:112.38667px;top:134.57333px;width:13.653333px;height:20.48px;}\nitem_bear {left:45.846667px;top:123.40933px;width:23.210667px;height:34.816px;}\nitem_squirrel {left:177.38133px;top:118.136px;width:25.941333px;height:38.912px;}\ntarget_slot1 {left:26.666667px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_slot2 {left:104px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_slot3 {left:181.33333px;top:40px;width:53.333333px;height:58.666667px;}",
+      "mechanics": {
+        "allowed_pairs": [
+          [
+            "squirrel",
+            "slot1"
+          ],
+          [
+            "bear",
+            "slot2"
+          ],
+          [
+            "rabbit",
+            "slot3"
+          ]
+        ],
+        "target_capacity": 1,
+        "single_use": true,
+        "reject_changes_count": false,
+        "completion": {
+          "mode": "all_targets",
+          "count": 3
+        },
+        "completion_feedback_when": "condition"
+      }
+    },
+    "provenance": "Frozen previous development first output, not a learned model or original LayoutGPT retrieval set"
+  },
+  {
+    "id": "S1",
+    "family": "sharing",
+    "rule": "三个同款邮包，给小兔、小熊、松鼠各一份；任意邮包可送任意伙伴。每位只能收一份，每个邮包只能使用一次。重复投递应退回且不计进度。三位都收到才完成。",
+    "assets": {
+      "parcel": {
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha8_bbox": [
+          309,
+          70,
+          1190,
+          951
+        ],
+        "full_aspect": 1.5
+      }
+    },
+    "output": {
+      "layout_css": "item_a {left:171.44533px;top:124.23467px;width:49.152px;height:32.768px;}\nitem_b {left:38.112px;top:124.23467px;width:49.152px;height:32.768px;}\nitem_c {left:104.77867px;top:124.23467px;width:49.152px;height:32.768px;}\ntarget_rabbit {left:26.666667px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_bear {left:104px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_squirrel {left:181.33333px;top:40px;width:53.333333px;height:58.666667px;}",
+      "mechanics": {
+        "allowed_pairs": [
+          [
+            "a",
+            "rabbit"
+          ],
+          [
+            "a",
+            "bear"
+          ],
+          [
+            "a",
+            "squirrel"
+          ],
+          [
+            "b",
+            "rabbit"
+          ],
+          [
+            "b",
+            "bear"
+          ],
+          [
+            "b",
+            "squirrel"
+          ],
+          [
+            "c",
+            "rabbit"
+          ],
+          [
+            "c",
+            "bear"
+          ],
+          [
+            "c",
+            "squirrel"
+          ]
+        ],
+        "target_capacity": 1,
+        "single_use": true,
+        "reject_changes_count": false,
+        "completion": {
+          "mode": "all_targets",
+          "count": 3
+        },
+        "completion_feedback_when": "condition"
+      }
+    },
+    "provenance": "Frozen previous development first output, not a learned model or original LayoutGPT retrieval set"
+  },
+  {
+    "id": "S2",
+    "family": "sharing",
+    "rule": "桌上有四个同款邮包，给松鼠、小兔、小熊各送一份，多余一个留在桌上。任意邮包可送任意伙伴，每位只能收一份，每件只能使用一次。重复投递退回且不计进度。三位都收到即完成，不要求用完四件。",
+    "assets": {
+      "parcel": {
+        "size": [
+          1536,
+          1024
+        ],
+        "alpha8_bbox": [
+          309,
+          70,
+          1190,
+          951
+        ],
+        "full_aspect": 1.5
+      }
+    },
+    "output": {
+      "layout_css": "item_a {left:128.77867px;top:124.23467px;width:49.152px;height:32.768px;}\nitem_b {left:78.112px;top:124.23467px;width:49.152px;height:32.768px;}\nitem_c {left:179.44533px;top:124.23467px;width:49.152px;height:32.768px;}\nitem_d {left:27.445333px;top:124.23467px;width:49.152px;height:32.768px;}\ntarget_squirrel {left:26.666667px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_rabbit {left:104px;top:40px;width:53.333333px;height:58.666667px;}\ntarget_bear {left:181.33333px;top:40px;width:53.333333px;height:58.666667px;}",
+      "mechanics": {
+        "allowed_pairs": [
+          [
+            "a",
+            "squirrel"
+          ],
+          [
+            "a",
+            "rabbit"
+          ],
+          [
+            "a",
+            "bear"
+          ],
+          [
+            "b",
+            "squirrel"
+          ],
+          [
+            "b",
+            "rabbit"
+          ],
+          [
+            "b",
+            "bear"
+          ],
+          [
+            "c",
+            "squirrel"
+          ],
+          [
+            "c",
+            "rabbit"
+          ],
+          [
+            "c",
+            "bear"
+          ],
+          [
+            "d",
+            "squirrel"
+          ],
+          [
+            "d",
+            "rabbit"
+          ],
+          [
+            "d",
+            "bear"
+          ]
+        ],
+        "target_capacity": 1,
+        "single_use": true,
+        "reject_changes_count": false,
+        "completion": {
+          "mode": "all_targets",
+          "count": 3
+        },
+        "completion_feedback_when": "condition"
+      }
+    },
+    "provenance": "Frozen previous development first output, not a learned model or original LayoutGPT retrieval set"
+  }
+]

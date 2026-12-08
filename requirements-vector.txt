@@ -1,0 +1,4 @@
+# Optional: required only for rebuilding/using ONNX vector retrieval.
+numpy
+onnxruntime
+tokenizers
